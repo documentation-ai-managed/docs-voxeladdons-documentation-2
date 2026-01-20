@@ -1,0 +1,114 @@
+---
+title: Core Features
+description: Explore the essential tools for organizing and managing your project documentation effectively.
+---
+
+## Overview
+
+VoxelAddons provides powerful tools to streamline your documentation workflow. You organize documents hierarchically, collaborate seamlessly with teams, search content instantly, and maintain version history without hassle. These core features ensure your project documentation stays current and accessible.
+
+<Columns cols={3}>
+  <Card title="Document Organization" icon="folder" href="#document-organization">
+    Structure your docs with nested folders and pages.
+  </Card>
+  <Card title="Collaboration Workflows" icon="users" href="#collaboration-workflows">
+    Review, comment, and merge changes efficiently.
+  </Card>
+  <Card title="Search Functionality" icon="search" href="#search-functionality">
+    Find content across your entire documentation space.
+  </Card>
+</Columns>
+
+## Document Organization
+
+Create a clear hierarchy for your documentation using folders and pages. You nest pages up to five levels deep, enabling intuitive navigation for users.
+
+<Steps>
+  <Step title="Create Folder" icon="folder-plus">
+    Navigate to your workspace root and select **New Folder**. Name it descriptively, like `api-reference`.
+  </Step>
+  <Step title="Add Pages" icon="file-plus">
+    Inside the folder, create pages with `.mdx` extension for rich content.
+  </Step>
+  <Step title="Reorder" icon="move">
+    Drag and drop to adjust the structure. Changes save automatically.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use frontmatter in pages for metadata like `title` and `description` to enhance SEO and previews.
+</Callout>
+
+## Collaboration Workflows
+
+Invite team members to review and contribute. You assign roles like Editor or Viewer, and use inline comments for feedback.
+
+<Tabs>
+  <Tab title="Review Process" icon="eye">
+    Share a draft link. Collaborators add comments via the sidebar.
+
+    ```mermaid
+    sequenceDiagram
+        You->>Team: Share draft
+        Team->>You: Add comments
+        You->>Team: Resolve & merge
+    ```
+  </Tab>
+  <Tab title="Merge Changes" icon="git-merge">
+    Approve pull requests from the dashboard. Conflicts resolve visually.
+  </Tab>
+</Tabs>
+
+## Search Functionality
+
+VoxelAddons indexes all content for lightning-fast searches. Query across titles, body text, and code blocks.
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  const response = await fetch('https://api.example.com/v1/search', {
+    method: 'POST',
+    headers: { 'Authorization': `Bearer ${YOUR_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ query: 'authentication', limit: 10 })
+  });
+  const results = await response.json();
+  console.log(results);
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/search \
+    -H "Authorization: Bearer YOUR_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{"query": "authentication", "limit": 10}'
+  ```
+</CodeGroup>
+
+<ParamField path="query" param-type="string" required="true">
+  Search term to match against your docs.
+</ParamField>
+
+<ParamField query="limit" param-type="number" required="false">
+  Maximum results (default: `20`).
+</ParamField>
+
+## Version Control
+
+Track changes with built-in Git integration. You commit, branch, and revert pages directly from the editor.
+
+<Expandable title="Advanced Git Workflow" default-open="false">
+
+  1. Create a branch: `git checkout -b feature/docs-update`
+  2. Edit pages in VoxelAddons editor.
+  3. Commit via UI: Message like "Add authentication guide".
+
+  | Action       | Command/Step                  |
+  |--------------|--------------------------------|
+  | Branch       | `git checkout -b new-feature` |
+  | Commit       | UI button or `git commit -m`  |
+  | Pull Request | Dashboard > PRs               |
+
+</Expandable>
+
+<Callout kind="success">
+  All changes create automatic snapshots, so you recover any version instantly.
+</Callout>
+
+These features empower you to maintain professional documentation. Start by organizing your first folder today.

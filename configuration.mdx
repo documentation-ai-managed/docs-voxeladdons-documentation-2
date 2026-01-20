@@ -1,0 +1,180 @@
+---
+title: Configuring Your Documentation Space
+description: Customize your VoxelAddons space to match your project's branding and requirements.
+---
+
+## Overview
+
+Customize your VoxelAddons documentation space to reflect your brand and optimize for your team. Configure brand colors, themes, permissions, and integrations through a central configuration file. Changes apply instantly after saving.
+
+<Callout kind="info">
+  Access your configuration at `https://dashboard.voxeladdons.com/settings/config`.
+</Callout>
+
+## Quick Configuration Options
+
+<Columns cols={2}>
+  <Card title="Brand & Theme" icon="palette" href="#brand-color">
+    Set your primary color and layout preferences.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions">
+    Control who can edit and view your docs.
+  </Card>
+  <Card title="Integrations" icon="plug" href="#integrations">
+    Connect webhooks and APIs.
+  </Card>
+  <Card title="Advanced" icon="settings" href="#advanced">
+    Fine-tune layouts and behaviors.
+  </Card>
+</Columns>
+
+## Brand Color Application
+
+Apply your brand color, such as `#3B82F6`, across your documentation space. This updates buttons, links, and highlights automatically.
+
+<Steps>
+  <Step title="Edit Config" icon="edit-3">
+    Open your config file in the dashboard.
+  </Step>
+  <Step title="Set Color" icon="palette">
+    Add the brand color property.
+  </Step>
+  <Step title="Save & Preview" icon="eye">
+    Save changes and preview your site.
+  </Step>
+</Steps>
+
+<CodeGroup tabs="JSON,YAML">
+  ```json
+  {
+    "theme": {
+      "brandColor": "#3B82F6",
+      "primaryFont": "Inter"
+    }
+  }
+  ```
+  ```yaml
+  theme:
+    brandColor: "#3B82F6"
+    primaryFont: Inter
+  ```
+</CodeGroup>
+
+## Theme and Layout Options
+
+Choose from predefined themes or customize layouts. Use Tabs below to see options for different layouts.
+
+<Tabs>
+  <Tab title="Default" icon="layout">
+    Standard layout with sidebar navigation.
+
+    ```json
+    {
+      "layout": "default",
+      "sidebar": true,
+      "search": true
+    }
+    ```
+  </Tab>
+  <Tab title="Compact" icon="minimize-2">
+    Minimal layout for mobile-first sites.
+
+    ```json
+    {
+      "layout": "compact",
+      "sidebar": false,
+      "darkMode": "auto"
+    }
+    ```
+  </Tab>
+  <Tab title="Full Width" icon="maximize-2">
+    Expansive layout without sidebars.
+
+    ```json
+    {
+      "layout": "full",
+      "components": {
+        "columns": { "maxCols": 4 }
+      }
+    }
+    ```
+  </Tab>
+</Tabs>
+
+## User Access Permissions
+
+Manage who can view, edit, or administer your space. Use role-based access control (RBAC).
+
+| Role       | View | Edit | Admin |
+|------------|------|------|-------|
+| Guest      | ✅   | ❌   | ❌    |
+| Member     | ✅   | ✅   | ❌    |
+| Admin      | ✅   | ✅   | ✅    |
+
+<ParamField path="permissions.roles" param-type="array" required="true">
+  Array of user roles with capabilities.
+</ParamField>
+
+<ParamField body="inviteLink" param-type="string" required="false">
+  Shareable link for new members.
+</ParamField>
+
+Example:
+
+```json
+{
+  "permissions": {
+    "roles": ["guest", "member", "admin"],
+    "defaultRole": "member"
+  }
+}
+```
+
+## Integration Settings
+
+Connect external services like webhooks for notifications or APIs for analytics.
+
+<ParamField header="X-Webhook-URL" param-type="string" required="true">
+  Your webhook endpoint for updates.
+</ParamField>
+
+<CodeGroup tabs="Webhook,Analytics">
+  ```json
+  {
+    "integrations": {
+      "webhook": {
+        "url": "https://your-webhook-url.com/voxeladdons",
+        "events": ["page.update", "user.invite"]
+      }
+    }
+  }
+  ```
+  ```json
+  {
+    "integrations": {
+      "analytics": {
+        "provider": "google",
+        "trackingId": "YOUR_TRACKING_ID"
+      }
+    }
+  }
+  ```
+</CodeGroup>
+
+## Troubleshooting
+
+<ExpandableGroup>
+  <Expandable title="Changes not applying?" default-open="true">
+    Clear your browser cache or force-refresh (`Ctrl`+`F5`). Verify JSON syntax with a validator.
+  </Expandable>
+  <Expandable title="Permission errors">
+    Check user roles in the dashboard. Admins can override settings via `https://dashboard.voxeladdons.com/admin/roles`.
+  </Expandable>
+  <Expandable title="Invalid color format">
+    Use hex format like `#3B82F6`. Test with online color pickers.
+  </Expandable>
+</ExpandableGroup>
+
+<Callout kind="tip">
+  Backup your config before major changes. Export from the dashboard settings.
+</Callout>

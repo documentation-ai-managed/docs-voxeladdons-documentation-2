@@ -1,0 +1,122 @@
+---
+title: Getting Started with VoxelAddons
+description: Set up your account and create your first documentation space in minutes.
+---
+
+## Prerequisites
+
+Before you begin, ensure you have:
+
+- A modern web browser like Chrome or Firefox
+- An email address for account verification
+- Optional: A GitHub account for social login
+
+<Callout kind="info">
+
+VoxelAddons requires JavaScript to be enabled in your browser. Disable any ad blockers that might interfere with the dashboard.
+
+</Callout>
+
+## Create Your First Documentation Space
+
+Follow these steps to get up and running with VoxelAddons. The entire process takes under 5 minutes.
+
+<Steps>
+  <Step title="Sign Up for an Account" icon="user-plus">
+
+    Visit [https://dashboard.voxeladdons.com](https://dashboard.voxeladdons.com) and click **Sign Up**.
+
+    <Tabs>
+      <Tab title="Email" icon="mail">
+
+        Enter your email and create a password. VoxelAddons sends a verification link immediately.
+
+      </Tab>
+      <Tab title="GitHub" icon="github">
+
+        Click **Continue with GitHub** to authenticate securely. Grant permissions for profile access only.
+
+      </Tab>
+    </Tabs>
+
+    Verify your email to activate the account.
+
+  </Step>
+
+  <Step title="Set Up Your Initial Space" icon="home">
+
+    After login, you'll land on the dashboard. Click **New Space** and enter a name like `My Project Docs`.
+
+    Choose a slug (e.g., `my-project-docs`) for your documentation URL: `https://docs.voxeladdons.com/my-project-docs`.
+
+    <Callout kind="tip">
+
+      Spaces organize your documentation sites. You can create multiple spaces for different projects.
+
+    </Callout>
+
+  </Step>
+
+  <Step title="Create a Project" icon="folder">
+
+    Inside your space, select **New Project**. Name it `Quickstart Guide` and add a description: `Documentation for my first VoxelAddons site`.
+
+    Projects group related documents. Set visibility to **Public** for sharing.
+
+  </Step>
+
+  <Step title="Add Your First Document" icon="file-text">
+
+    In the project, click **New Document**. Title it `Introduction` and use the MDX editor.
+
+    Paste this starter content:
+
+````mdx
+```javascript
+console.log("Welcome to VoxelAddons!");
+```
+````
+
+    Preview and publish. Your doc is live at `https://docs.voxeladdons.com/my-project-docs/quickstart/introduction`.
+
+  </Step>
+</Steps>
+
+## Verify Your Setup
+
+Test your new documentation site by visiting the generated URL. Share the link with your team.
+
+<CodeGroup tabs="Browser,CLI">
+````javascript
+// Open in browser
+fetch("https://docs.voxeladdons.com/my-project-docs")
+  .then(res => res.text())
+  .then(console.log);
+````
+````bash
+# CLI check (optional npm tool)
+curl https://docs.voxeladdons.com/my-project-docs
+````
+</CodeGroup>
+
+## Next Steps
+
+Explore more features to enhance your documentation.
+
+<Columns cols={3}>
+  <Card title="Customize Themes" icon="palette" href="/configuration">
+    Apply your brand colors and layouts.
+  </Card>
+  <Card title="Add Authentication" icon="shield" href="/authentication">
+    Protect private docs with user logins.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="/introduction">
+    Integrate Git for collaborative editing.
+  </Card>
+</Columns>
+
+<Callout kind="success">
+
+Congratulations! You've created your first VoxelAddons documentation space. Check the [changelog](/changelog) for the latest updates.
+
+</Callout>

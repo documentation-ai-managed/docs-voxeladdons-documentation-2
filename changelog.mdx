@@ -1,0 +1,145 @@
+---
+title: Changelog
+description: Version history of VoxelAddons, highlighting recent updates and improvements.
+---
+
+## Recent Releases
+
+VoxelAddons evolves rapidly with frequent updates focusing on performance, new features, and developer experience. You can find the latest version on [npm](https://www.npmjs.com/package/voxeladdons). Review changes below to understand what's new.
+
+<Columns cols={3}>
+  <Card title="Latest" icon="zap" href="#v1-2-0">
+    v1.2.0 - Oct 15, 2024
+  </Card>
+  <Card title="Previous" icon="trending-up" href="#v1-1-0">
+    v1.1.0 - Sep 20, 2024
+  </Card>
+  <Card title="Initial" icon="package" href="#v1-0-0">
+    v1.0.0 - Aug 10, 2024
+  </Card>
+</Columns>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Added real-time voxel editing with WebSocket support for collaborative worlds.
+- Introduced `VoxelMeshOptimizer` class to reduce draw calls by up to 40%.
+
+## Improvements
+
+- Enhanced chunk loading performance using worker threads.
+- Updated default shaders to support PBR materials.
+
+## Bug Fixes
+
+- Fixed memory leaks in infinite terrain generation.
+- Resolved crash when loading malformed voxel data from `https://api.example.com/voxels`.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Support for custom voxel types via `registerVoxelType({ name: 'custom', density: 2.5 })`.
+- Integrated analytics dashboard at `https://dashboard.example.com/analytics`.
+
+## Improvements
+
+- Optimized raycasting for better picking accuracy.
+- Reduced bundle size by 25% through tree-shaking.
+
+## Deprecations
+
+- `oldChunkRenderer` is deprecated; migrate to `VoxelChunkRenderer`.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+
+## New Features
+
+- Core voxel world engine with infinite terrain generation.
+- Basic API endpoints: `POST https://api.example.com/worlds` to create worlds.
+
+## Breaking Changes
+
+- Renamed `initWorld()` to `createVoxelWorld()`.
+
+## Bug Fixes
+
+- Initial stability improvements for browser environments.
+
+</Update>
+
+## Upgrading to the Latest Version
+
+Follow these steps to upgrade VoxelAddons and apply any breaking changes.
+
+<Steps>
+  <Step title="Update Package" icon="download">
+
+    Use your package manager to install the latest version.
+
+````bash
+npm install voxeladdons@latest
+````
+
+  </Step>
+  <Step title="Review Migrations" icon="settings">
+
+    Check deprecations and update your code. Here's a common migration:
+
+<CodeGroup tabs="Before,After">
+````javascript
+// Before (v1.1.0)
+const world = initWorld({ size: 64 });
+````
+````javascript
+// After (v1.2.0+)
+import { createVoxelWorld } from 'voxeladdons';
+const world = createVoxelWorld({ voxelSize: 16, chunks: 64 });
+````
+</CodeGroup>
+
+  </Step>
+  <Step title="Test Locally" icon="play">
+
+    Run your voxel app and verify rendering at `http://localhost:3000`.
+
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+
+Subscribe to updates via the [VoxelAddons GitHub](https://github.com/example/voxeladdons) releases page or npm notifications to stay current.
+
+</Callout>
+
+## Full History
+
+For older versions, check the [GitHub releases](https://github.com/example/voxeladdons/releases). Use `npm audit` to ensure compatibility.
+
+<Tabs>
+  <Tab title="Node.js" icon="nodejs">
+
+    Verify your setup:
+
+````javascript
+const version = require('voxeladdons/package.json').version;
+console.log(`Running ${version}`);
+````
+
+  </Tab>
+  <Tab title="Browser" icon="globe">
+
+    Check via script tag:
+
+````html
+<script src="https://unpkg.com/voxeladdons@latest/dist/index.umd.js"></script>
+<script>console.log(VoxelAddons.version);</script>
+````
+
+  </Tab>
+</Tabs>

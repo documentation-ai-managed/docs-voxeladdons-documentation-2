@@ -1,0 +1,92 @@
+---
+title: Welcome to VoxelAddons
+description: Overview of VoxelAddons, a documentation platform for organizing and managing project documentation spaces.
+---
+
+## Overview
+
+VoxelAddons helps you create and manage documentation spaces for your projects. You organize content into structured pages, collaborate with teams, and customize branding to match your identity. Start building your docs site in minutes with powerful MDX components and intuitive editing tools.
+
+## Key Features
+
+VoxelAddons provides essential tools to streamline your documentation workflow.
+
+<Columns cols={3}>
+  <Card title="Organized Spaces" icon="layout" href="/quickstart">
+    Create unlimited documentation spaces. Group pages hierarchically and navigate effortlessly.
+  </Card>
+  <Card title="Rich Components" icon="components" href="/components">
+    Use components like Cards, Steps, and Tabs to build engaging, interactive docs.
+  </Card>
+  <Card title="Custom Branding" icon="palette" href="/configuration">
+    Apply your brand colors, logos, and themes across all pages.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get your first documentation space live quickly.
+
+<Steps>
+  <Step title="Create a Space" icon="plus">
+    Sign up at `https://dashboard.voxeladdons.com` and create a new documentation space for your project.
+  </Step>
+  <Step title="Add Pages" icon="file-text">
+    Upload MDX files or use the editor to write content. Start with `introduction.mdx`.
+  </Step>
+  <Step title="Publish" icon="globe">
+    Preview changes and deploy. Your site goes live at `https://docs.yourproject.voxeladdons.com`.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Use the dashboard preview to test components before publishing.
+</Callout>
+
+## Quick Navigation
+
+Jump to essential guides.
+
+<Columns cols={2}>
+  <Card title="Quickstart" icon="zap" href="/quickstart">
+    Set up your first space in under 5 minutes.
+  </Card>
+  <Card title="Customization" icon="settings" href="/configuration">
+    Tailor themes, colors, and layouts.
+  </Card>
+  <Card title="Collaboration" icon="users" href="/authentication">
+    Manage team access and workflows.
+  </Card>
+  <Card title="Advanced Components" icon="code" href="/components">
+    Master Steps, Tabs, and more.
+  </Card>
+</Columns>
+
+## Brand Customization Basics
+
+Customize your docs to reflect your brand. Set the primary color in your space configuration.
+
+<CodeGroup tabs="YAML,JSON">
+  ```yaml
+  # config.yaml
+  brand:
+    color: "#3B82F6"
+    logo: "/logo.svg"
+  ```
+  ```json
+  {
+    "brand": {
+      "color": "#3B82F6",
+      "logo": "/logo.svg"
+    }
+  }
+  ```
+</CodeGroup>
+
+For advanced theming, explore the `<configuration>` page. Your changes apply site-wide instantly.
+
+<Expandable title="Common Customizations" default-open="true">
+  - **Primary Color**: Use hex codes like `#3B82F6` for buttons and links.
+  - **Fonts**: Select from Google Fonts or upload custom ones.
+  - **Logo**: Replace the default with your SVG or PNG.
+</Expandable>
